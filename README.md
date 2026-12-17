@@ -25,14 +25,16 @@ animaciones» de la portada las enciende y recuerda tu elección.
 
 Antes de construirla, rellena en `sitio.mjs`:
 
-- `SITIO`: la dirección final, sin barra al final (por ejemplo, `https://midominio.com`). Sin ella no se generan el
-  mapa del sitio, las direcciones canónicas ni los datos estructurados.
+- `SITIO`: la dirección principal, sin barra al final. Ahora es la de GitHub Pages; cámbiala si compras un dominio.
+  Si la web está en varios alojamientos, es la que verán los buscadores.
 - `DISCORD`: la invitación al servidor. Mientras esté vacía, el enlace no se muestra.
 
-Hay dos formas:
+Hay tres formas:
 
 - **GitHub Pages.** En *Settings → Pages*, elige *GitHub Actions* como origen. Después, en *Actions → publicar*, pulsa
   *Run workflow*. Construye la web, rellena la dirección sola y la publica. Solo se lanza a mano.
+- **Vercel.** Importa el repositorio sin tocar ningún ajuste: `vercel.json` ya indica cómo se construye y qué carpeta se
+  publica. Se actualiza sola con cada `git push`.
 - **Cualquier otro alojamiento.** Ejecuta `npm run construir` y sube el contenido de `publico/`.
 
 ## Aparecer en los buscadores

@@ -107,6 +107,7 @@ export function cabeza(p) {
   const local = { es: "es_ES", en: "en_US", fr: "fr_FR", pt: "pt_PT", it: "it_IT", de: "de_DE" };
   lineas.push(meta("og:site_name", "HyperEZ"), meta("og:title", titulo), meta("og:description", descripcion), meta("og:type", clave ? "article" : "website"), meta("og:locale", local[idioma]));
   if (SITIO) lineas.push(`<link rel="manifest" href="${r}manifiesto.webmanifest">`, `<link rel="search" type="application/opensearchdescription+xml" title="HyperEZ" href="${r}buscador.xml">`);
+  if (SITIO && archivo === "404.html") lineas.unshift(`<base href="${SITIO}/">`);
   if (oculta) return lineas.join("\n");
   const orden = S.IDIOMAS.map((i) => i.c);
   PAGINAS.push({ ...p, u: archivo });

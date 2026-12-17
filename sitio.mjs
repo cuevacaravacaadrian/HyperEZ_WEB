@@ -2,7 +2,7 @@ export const REPO = "https://github.com/cuevacaravacaadrian/HyperEZ";
 export const WEB = "https://github.com/cuevacaravacaadrian/HyperEZ_WEB";
 export const PERFIL = "https://github.com/cuevacaravacaadrian";
 export const DISCORD = "";
-export const SITIO = "";
+export const SITIO = "https://cuevacaravacaadrian.github.io/HyperEZ_WEB";
 export const VERIFICACION = { "google-site-verification": "", "msvalidate.01": "", "yandex-verification": "" };
 export const VERSION = "2.1.0";
 
