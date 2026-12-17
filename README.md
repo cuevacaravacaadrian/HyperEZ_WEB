@@ -1,6 +1,7 @@
 # La web de HyperEZ
 
-La web oficial del lenguaje: portada, documentación completa, diccionario de palabras en los seis idiomas, catálogo
+La web oficial de [HyperEZ](https://github.com/cuevacaravacaadrian/HyperEZ), el lenguaje de programación que se
+escribe en seis idiomas: portada, documentación completa, diccionario de palabras en los seis idiomas, catálogo
 de errores, ejemplos, vídeos y la página del autor. Es un sitio estático: no necesita servidor ni base de datos.
 
 ## Verla
@@ -8,7 +9,8 @@ de errores, ejemplos, vídeos y la página del autor. Es un sitio estático: no 
 Hace falta Node.js 20.11 o posterior.
 
 ```bash
-cd proyectos/externos-relacion/web
+git clone https://github.com/cuevacaravacaadrian/HyperEZ_WEB.git
+cd HyperEZ_WEB
 npm install
 npm run ver
 ```
@@ -27,7 +29,11 @@ Antes de construirla, rellena en `sitio.mjs`:
   mapa del sitio, las direcciones canónicas ni los datos estructurados.
 - `DISCORD`: la invitación al servidor. Mientras esté vacía, el enlace no se muestra.
 
-Ejecuta `npm run construir` y sube el contenido de `publico/` a cualquier alojamiento de archivos estáticos.
+Hay dos formas:
+
+- **GitHub Pages.** En *Settings → Pages*, elige *GitHub Actions* como origen. Después, en *Actions → publicar*, pulsa
+  *Run workflow*. Construye la web, rellena la dirección sola y la publica. Solo se lanza a mano.
+- **Cualquier otro alojamiento.** Ejecuta `npm run construir` y sube el contenido de `publico/`.
 
 ## Aparecer en los buscadores
 
@@ -64,12 +70,21 @@ Con la web ya publicada:
 | Programas de la portada y su salida | `fragmentos/` y `datos/salidas.json` |
 | Azulejos | `azulejos/`, un paquete escrito en HyperEZ |
 
-Al cambiar la documentación basta con volver a construir. El constructor avisa de los enlaces internos rotos.
+`docs/`, `idiomas/`, `ejemplos/` y los demás archivos de HyperEZ están en `contenido/`, que es una copia de su
+repositorio. No se edita a mano. Para traer la última versión:
+
+```bash
+npm run actualizar
+npm run construir
+```
+
+`actualizar` descarga HyperEZ de GitHub. Para usar una copia local: `npm run actualizar -- ../HyperEZ`. El constructor
+avisa de los enlaces internos rotos.
 
 ## Regenerar los recursos
 
-Estos guiones necesitan Python, `pip install pillow imageio-ffmpeg` y el compilador `hez`. Lo buscan en `target/release`; `HEZ_BIN` indica otra ruta y
-`HEZ_WSL`, la ruta de un `hez` de Linux dentro de WSL.
+Estos guiones necesitan Python, `pip install pillow imageio-ffmpeg` y el compilador `hez`. Usan el que esté en
+el `PATH`; `HEZ_BIN` indica otra ruta y `HEZ_WSL`, la de un `hez` de Linux dentro de WSL.
 
 ```bash
 python capturar.py
@@ -81,9 +96,12 @@ python preparar.py clips videos
   programas y ejemplos a los seis idiomas.
 - `preparar.py` dibuja los azulejos y prepara los clips de Limitador y los vídeos.
 
-Los vídeos no están en git: se generan a partir de `publicidad/videos/`. Sin ellos, la web se construye igual, pero
-no incluye la página de vídeos.
+Los clips y los vídeos ya están en `recursos/`. Para volver a generarlos hace falta el repositorio de HyperEZ, con su
+carpeta indicada en la variable `HYPEREZ`.
 
 Las tipografías (Anybody y Atkinson Hyperlegible) se distribuyen con la licencia SIL Open Font; los textos están en
 `recursos/fuentes/`.
-"# HyperEZ_WEB" 
+
+## Licencia
+
+MIT o Apache 2.0, la que prefieras, igual que HyperEZ. Las tipografías mantienen la suya.

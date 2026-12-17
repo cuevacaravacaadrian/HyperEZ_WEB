@@ -1,0 +1,24 @@
+{
+  "name": "hyperez-web",
+  "version": "1.0.0",
+  "description": "Web oficial de HyperEZ",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "construir": "node construir.mjs",
+    "ver": "node construir.mjs --servir",
+    "avisar": "node avisar.mjs",
+    "actualizar": "node actualizar.mjs"
+  },
+  "license": "MIT OR Apache-2.0",
+  "devDependencies": {
+    "marked": "^18.4.2"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cuevacaravacaadrian/HyperEZ_WEB.git"
+  }
+}

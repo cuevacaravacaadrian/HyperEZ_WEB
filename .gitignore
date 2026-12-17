@@ -1,0 +1,6 @@
+node_modules/
+publico/
+objetivo/
+azulejos/salida/
+__pycache__/
+.env
