@@ -3,7 +3,7 @@ export const WEB = "https://github.com/cuevacaravacaadrian/HyperEZ_WEB";
 export const PERFIL = "https://github.com/cuevacaravacaadrian";
 export const DISCORD = "";
 export const SITIO = "https://cuevacaravacaadrian.github.io/HyperEZ_WEB";
-export const VERIFICACION = { "google-site-verification": "", "msvalidate.01": "", "yandex-verification": "" };
+export const VERIFICACION = { "google-site-verification": "sEYfK39Wm2VEMlJ8WVwZ6AKyrY5DBR-_qAVplK5bHzU", "msvalidate.01": "", "yandex-verification": "" };
 export const VERSION = "2.1.0";
 
 export const IDIOMAS = [
